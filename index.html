@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lines of Legacy — Story-First Tattoo Studio</title>
+  <meta name="description" content="A quiet, story-first tattoo studio in Basaveshwaranagar, Bangalore—built for meaningful ink and nervous first-timers.">
+  <link rel="icon" type="image/svg+xml" href="./Linesoflegacylogo.svg">
+
+  <!-- Tailwind CSS with Lines of Legacy Design System Tokens -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'ink-black': '#0E0E0E',
+            'warm-paper': '#F2EDE4',
+            'blood-red': '#D7261E',
+            'acid-lime': '#C8FF3D',
+            'primary': '#D7261E',
+            'on-primary': '#FFFBFB',
+            'primary-container': '#410001',
+            'on-primary-container': '#FFDAD5',
+            'accent': '#C8FF3D',
+            'on-accent': '#0E0E0E',
+            'surface': '#0E0E0E',
+            'on-surface': '#F2EDE4',
+            'surface-container-low': '#1C1B1B',
+            'surface-container': '#262524',
+            'surface-container-high': '#313030',
+            'on-surface-variant': '#C9C6C5',
+            'outline': '#929090',
+            'outline-variant': '#494740',
+            'error': '#FF5449',
+            'on-error': '#0E0E0E',
+          },
+          borderRadius: {
+            'none': '0px',
+            'sm': '4px',
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '20px',
+            'gutter-xl': '24px',
+            'section': '48px',
+            'section-lg': '72px',
+          },
+          fontFamily: {
+            'display': ['"Crimson Pro"', 'Georgia', 'serif'],
+            'headline': ['"Crimson Pro"', 'Georgia', 'serif'],
+            'title': ['"Recursive"', 'sans-serif'],
+            'body': ['"Recursive"', 'sans-serif'],
+            'label': ['"Recursive"', 'sans-serif'],
+            'handwritten': ['"Caveat"', 'cursive'],
+          },
+          fontSize: {
+            'display-lg': ['56px', { lineHeight: '60px', letterSpacing: '-1px', fontWeight: '600' }],
+            'display-lg-mobile': ['40px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '600' }],
+            'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+            'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+            'headline-md': ['24px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '500' }],
+            'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '600' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+            'handwritten-lg': ['22px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+            'handwritten-md': ['18px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'ink-bleed': '220ms',
+            'reveal': '400ms',
+            'tap-feedback': '120ms',
+          },
+          transitionTimingFunction: {
+            'ink-bleed': 'cubic-bezier(0.2, 0, 0, 1)',
+            'reveal': 'cubic-bezier(0.2, 0, 0, 1)',
+            'tap-feedback': 'ease-out',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Editorial Three-Voice Typography + Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Recursive:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="bg-ink-black text-warm-paper font-body antialiased selection:bg-acid-lime selection:text-ink-black">
+
+  <!-- =========================================================================
+       LIVE ANIMATED SVG BACKDROP (lines-of-legacy-backdrop.svg)
+       Keeps the SVG's own native @keyframes animations running continuously
+       with adjustable opacity & screen blending beneath the entire site.
+       ========================================================================= -->
+  <div aria-hidden="true" class="svg-backdrop-layer">
+    <div id="backdrop-frame" class="svg-backdrop-frame">
+      <object
+        id="backdrop-svg-object"
+        class="svg-backdrop-object"
+        data="./lines-of-legacy-backdrop.svg"
+        type="image/svg+xml"
+        tabindex="-1"
+        aria-hidden="true"
+      >
+        <img src="./lines-of-legacy-backdrop.svg" alt="" class="svg-backdrop-object">
+      </object>
+    </div>
+    <div class="svg-backdrop-vignette"></div>
+  </div>
+
+  <!-- Tactile Dark-Room Film Grain -->
+  <div aria-hidden="true" class="film-grain"></div>
+
+  <!-- Signature Scroll-Drawn Blood-Red Ink Timeline -->
+  <div aria-hidden="true" class="ink-track">
+    <div class="ink-track-rail">
+      <div id="ink-timeline-line"></div>
+      <div id="ink-timeline-nib"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MAIN SITE SHELL
+       ========================================================================= -->
+  <div id="page-root" class="relative min-h-screen pb-24 md:pb-12">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 surface-header w-full">
+      <div class="w-full px-gutter-lg pl-10 md:pl-14 lg:pl-16 lg:pr-12 xl:pr-16 py-gutter-sm flex items-center justify-between gap-gutter-md">
+        <a href="#hero" class="flex items-center gap-gutter-sm min-h-[40px] shrink-0 group">
+          <picture class="contents">
+            <source media="(min-width: 768px)" srcset="./Linesoflegacylogo.svg">
+            <img
+              src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+              alt="Lines of Legacy logo"
+              class="brand-logo-svg hidden md:block w-9 h-7 object-contain transition-transform duration-ink-bleed group-hover:scale-105"
+            >
+          </picture>
+          <span class="font-headline text-[21px] md:text-headline-md text-warm-paper tracking-tight">Lines of Legacy</span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-6 text-label-sm text-on-surface-variant">
+          <a href="#carrying" class="hover:text-warm-paper transition-colors">Stories</a>
+          <a href="#legacy-wall" class="hover:text-warm-paper transition-colors">Legacy Wall</a>
+          <a href="#artists" class="hover:text-warm-paper transition-colors">Artists</a>
+          <a href="#gallery" class="hover:text-warm-paper transition-colors">Gallery</a>
+          <a href="#comfort" class="hover:text-warm-paper transition-colors">Comfort Guide</a>
+          <a href="#pricing" class="hover:text-warm-paper transition-colors">Pricing</a>
+        </nav>
+
+        <!-- Desktop Primary CTA -->
+        <div class="flex items-center shrink-0">
+          <a
+            href="#booking"
+            class="hidden md:inline-flex items-center justify-center min-h-[38px] px-gutter-lg rounded-full bg-primary text-on-primary font-body text-label-sm hover:bg-warm-paper hover:text-ink-black transition-colors duration-ink-bleed"
+          >
+            Book
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="w-full relative">
+
+      <!-- =================================================================
+           HERO: Studio Crest (Linesoflegacylogo.svg) + Editorial Collage
+           ================================================================= -->
+      <section id="hero" class="w-full px-gutter-lg pl-10 md:pl-14 lg:pl-16 lg:pr-12 xl:pr-16 pt-gutter-lg md:pt-10 lg:min-h-[calc(100vh-64px)] lg:flex lg:items-center pb-section md:pb-section-lg border-b surface-divider">
+        <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-12 xl:gap-16 items-center">
+
+          <!-- Left Column: Brand Lockup, Headline & CTAs -->
+          <div class="lg:col-span-5 xl:col-span-5 flex flex-col gap-gutter-lg xl:gap-7">
+            <!-- Top Editorial Annotation & Live Badge -->
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-handwritten text-handwritten-lg lg:text-[26px] text-warm-paper -rotate-1">Every line carries a story.</span>
+              <span class="inline-flex items-center gap-gutter-xs font-body text-label-sm text-on-surface-variant px-3 py-1 rounded-full border border-outline-variant/70 bg-ink-black/45">
+                <span class="w-1.5 h-1.5 rounded-full bg-acid-lime inline-block live-dot" aria-hidden="true"></span>
+                18+ Studio
+              </span>
+            </div>
+
+            <!-- Centered/Featured Linesoflegacylogo.svg Lockup (Desktop only; empty window for animated backdrop on mobile) -->
+            <div class="flex justify-center lg:justify-start py-1 min-h-[190px] sm:min-h-[210px] md:min-h-0">
+              <div class="hidden md:inline-flex hero-crest-lockup lg:items-start lg:text-left">
+                <picture class="contents">
+                  <source media="(min-width: 768px)" srcset="./Linesoflegacylogo.svg">
+                  <img
+                    src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+                    alt="Lines of Legacy — where art becomes legacy"
+                    class="brand-logo-svg w-44 md:w-52 xl:w-60 h-auto object-contain"
+                  >
+                </picture>
+                <div class="flex flex-col lg:pl-1">
+                  <span class="hero-crest-wordmark">Lines of Legacy</span>
+                  <span class="hero-crest-tagline">where art becomes legacy</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Oversized Serif Headline & Copy -->
+            <div class="flex flex-col gap-gutter-sm">
+              <h1 class="font-headline text-display-lg-mobile md:text-display-lg xl:text-[72px] xl:leading-[74px] xl:tracking-[-1.4px] text-warm-paper text-balance">
+                Some stories <span class="italic font-medium">deserve to stay.</span>
+              </h1>
+              <p class="font-body text-body-md md:text-body-lg xl:text-[18px] xl:leading-[27px] text-on-surface-variant text-pretty max-w-[50ch]">
+                A quiet, story-first tattoo studio in Basaveshwaranagar, Bangalore—built for meaningful ink and nervous first-timers.
+              </p>
+            </div>
+
+            <!-- Primary & Softer CTAs -->
+            <div class="flex flex-col sm:flex-row sm:items-center gap-gutter-md pt-1">
+              <a
+                href="#booking"
+                class="inline-flex items-center justify-center w-full sm:w-auto min-h-[48px] xl:min-h-[52px] px-gutter-xl xl:px-8 py-gutter-sm rounded-full bg-primary text-on-primary font-body text-label-lg whitespace-nowrap shrink-0 transition-colors duration-ink-bleed ease-ink-bleed hover:bg-warm-paper hover:text-ink-black"
+              >
+                Start Your Story
+              </a>
+              <a
+                href="#booking"
+                onclick="selectSoftConsult()"
+                class="text-center font-body text-label-lg text-on-surface-variant underline underline-offset-4 whitespace-nowrap hover:text-warm-paper transition-colors duration-ink-bleed"
+              >
+                Not sure yet? Talk to an artist
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Multi-Image Editorial Collage -->
+          <div class="lg:col-span-7 xl:col-span-7 grid grid-cols-12 gap-gutter-sm lg:gap-gutter-md items-stretch">
+            <!-- Primary Anchor: Local extracted needle-meets-skin photograph -->
+            <div class="col-span-7 relative rounded-md overflow-hidden border border-outline-variant bg-surface-container group">
+              <img
+                src="./assets/hero-needle.jpg"
+                alt="Close-up of a fine-line tattoo needle meeting skin in moody studio light"
+                class="w-full h-full min-h-[260px] md:min-h-[420px] lg:min-h-[540px] xl:min-h-[600px] max-h-[76vh] object-cover grayscale-[18%] contrast-[1.08] transition-transform duration-700 group-hover:scale-[1.03]"
+              >
+              <div class="absolute inset-0 bg-gradient-to-t from-ink-black/90 via-ink-black/25 to-transparent"></div>
+              <span class="absolute bottom-3 left-3.5 font-handwritten text-handwritten-md md:text-[26px] text-warm-paper">01. the first line</span>
+            </div>
+
+            <!-- Secondary Stacked Frames -->
+            <div class="col-span-5 flex flex-col gap-gutter-sm lg:gap-gutter-md">
+              <div class="relative flex-1 rounded-md overflow-hidden border border-outline-variant bg-surface-container group">
+                <img
+                  src="./assets/fresh-fineline.png"
+                  alt="Fresh fine-line tattoo detail"
+                  class="w-full h-full min-h-[124px] md:min-h-[202px] lg:min-h-[260px] xl:min-h-[290px] object-cover grayscale-[15%] contrast-[1.06] transition-transform duration-700 group-hover:scale-[1.04]"
+                  onerror="this.classList.add('is-broken')"
+                >
+                <div class="absolute inset-0 bg-gradient-to-t from-ink-black/90 via-ink-black/35 to-transparent"></div>
+                <span class="absolute bottom-2.5 left-3 font-handwritten text-handwritten-md md:text-[22px] text-warm-paper">fresh ink</span>
+              </div>
+              <div class="relative flex-1 rounded-md overflow-hidden border border-outline-variant bg-surface-container group">
+                <img
+                  src="./assets/olive-collarbone.png"
+                  alt="Botanical story tattoo on collarbone"
+                  class="w-full h-full min-h-[124px] md:min-h-[202px] lg:min-h-[260px] xl:min-h-[290px] object-cover grayscale-[15%] contrast-[1.06] transition-transform duration-700 group-hover:scale-[1.04]"
+                  onerror="this.classList.add('is-broken')"
+                >
+                <div class="absolute inset-0 bg-gradient-to-t from-ink-black/90 via-ink-black/35 to-transparent"></div>
+                <span class="absolute bottom-2.5 left-3 font-handwritten text-handwritten-md md:text-[22px] text-warm-paper">kept for life</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- =================================================================
+           CHAPTER 01: "WHAT ARE YOU CARRYING?"
+           ================================================================= -->
+      <section id="carrying" class="w-full px-gutter-lg pl-10 md:pl-14 lg:pl-16 lg:pr-12 xl:pr-16 py-section md:py-section-lg border-b surface-divider">
+        <div class="flex flex-col gap-gutter-lg reveal">
+          <div class="flex flex-col gap-gutter-xs max-w-[64ch]">
+            <span class="font-handwritten text-handwritten-md text-on-surface-variant">Chapter 01 — Begin with the feeling</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg xl:text-[44px] xl:leading-[48px] text-warm-paper text-balance">What are you carrying?</h2>
+            <p class="font-body text-body-md md:text-body-lg text-on-surface-variant text-pretty">
+              Tap what brings you here today to filter matching artwork and real client stories.
+            </p>
+          </div>
+
+          <div id="carrying-cards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-gutter-sm md:gap-gutter-md">
+            <button
+              type="button"
+              data-story-filter="lost"
+              data-gallery-target="script"
+              aria-pressed="true"
+              class="carrying-card surface-card-active text-left w-full text-warm-paper rounded-md p-gutter-md md:p-gutter-lg flex items-center justify-between gap-gutter-md transition-colors duration-ink-bleed"
+            >
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-headline text-headline-md">Someone I lost</span>
+                <span class="font-body text-body-md opacity-80">Heirloom handwriting, dates, and quiet memorials.</span>
+              </div>
+              <span class="material-symbols-outlined text-[20px] text-acid-lime shrink-0" aria-hidden="true">check_circle</span>
+            </button>
+
+            <button
+              type="button"
+              data-story-filter="chapter"
+              data-gallery-target="fineline"
+              aria-pressed="false"
+              class="carrying-card surface-card text-left w-full text-warm-paper rounded-md p-gutter-md md:p-gutter-lg flex items-center justify-between gap-gutter-md transition-colors duration-ink-bleed hover:border-warm-paper"
+            >
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-headline text-headline-md">A new chapter</span>
+                <span class="font-body text-body-md text-on-surface-variant">Clean starts, moving cities, and turning the page.</span>
+              </div>
+              <span class="material-symbols-outlined text-[20px] text-on-surface-variant shrink-0" aria-hidden="true">arrow_forward</span>
+            </button>
+
+            <button
+              type="button"
+              data-story-filter="roots"
+              data-gallery-target="botanical"
+              aria-pressed="false"
+              class="carrying-card surface-card text-left w-full text-warm-paper rounded-md p-gutter-md md:p-gutter-lg flex items-center justify-between gap-gutter-md transition-colors duration-ink-bleed hover:border-warm-paper"
+            >
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-headline text-headline-md">My roots</span>
+                <span class="font-body text-body-md text-on-surface-variant">Botanicals from home, family symbols, and heritage.</span>
+              </div>
+              <span class="material-symbols-outlined text-[20px] text-on-surface-variant shrink-0" aria-hidden="true">arrow_forward</span>
+            </button>
+
+            <button
+              type="button"
+              data-story-filter="selflove"
+              data-gallery-target="fineline"
+              aria-pressed="false"
+              class="carrying-card surface-card text-left w-full text-warm-paper rounded-md p-gutter-md md:p-gutter-lg flex items-center justify-between gap-gutter-md transition-colors duration-ink-bleed hover:border-warm-paper"
+            >
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-headline text-headline-md">Self-love</span>
+                <span class="font-body text-body-md text-on-surface-variant">Reminders to breathe, heal, and take up space.</span>
+              </div>
+              <span class="material-symbols-outlined text-[20px] text-on-surface-variant shrink-0" aria-hidden="true">arrow_forward</span>
+            </button>
+
+            <button
+              type="button"
+              data-story-filter="art"
+              data-gallery-target="all"
+              aria-pressed="false"
+              class="carrying-card surface-card text-left w-full text-warm-paper rounded-md p-gutter-md md:p-gutter-lg flex items-center justify-between gap-gutter-md transition-colors duration-ink-bleed hover:border-warm-paper md:col-span-2 lg:col-span-2 xl:col-span-1"
+            >
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-headline text-headline-md">Just because it's art</span>
+                <span class="font-body text-body-md text-on-surface-variant">Raw linework, bold blackwork, and visual rhythm.</span>
+              </div>
+              <span class="material-symbols-outlined text-[20px] text-on-surface-variant shrink-0" aria-hidden="true">arrow_forward</span>
+            </button>
+          </div>
+
+          <!-- Filtered Story Match Preview -->
+          <div id="carrying-match-box" class="surface-card-solid rounded-md p-gutter-md md:p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-sm text-on-surface-variant tracking-wider">MATCHING STENCIL DIRECTION</span>
+              <p id="carrying-match-text" class="font-body text-body-md text-warm-paper">
+                Fine-line handwriting &amp; heirloom stitch work — 14 studio pieces ready to view.
+              </p>
+            </div>
+            <button
+              type="button"
+              id="see-matching-pieces-btn"
+              class="shrink-0 inline-flex items-center justify-center min-h-[40px] px-gutter-lg rounded-full bg-warm-paper text-ink-black font-body text-label-sm hover:bg-primary hover:text-on-primary transition-colors duration-ink-bleed"
+            >
+              See pieces
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           CHAPTER 02: THE LEGACY WALL
+           ================================================================= -->
+      <section id="legacy-wall" class="w-full px-gutter-lg pl-10 md:pl-14 lg:pl-16 lg:pr-12 xl:pr-16 py-section md:py-section-lg border-b surface-divider">
+        <div class="flex flex-col gap-gutter-lg reveal">
+          <div class="flex flex-col gap-gutter-xs max-w-[64ch]">
+            <span class="font-handwritten text-handwritten-md text-on-surface-variant">Chapter 02 — Kept on skin</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg xl:text-[44px] xl:leading-[48px] text-warm-paper text-balance">The Legacy Wall</h2>
+            <p class="font-body text-body-md md:text-body-lg text-on-surface-variant text-pretty">
+              Real people, their first-time nerves, and the stories they chose to keep.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl lg:gap-12">
+            <!-- Polaroid 1 -->
+            <article class="polaroid-card surface-card rounded-sm p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-md -rotate-1">
+              <div class="aspect-[4/3] lg:aspect-[16/10] w-full overflow-hidden rounded-sm bg-surface-container relative">
+                <img
+                  src="./assets/heirloom-stitch.png"
+                  alt="Fine-line sewing needle and thread tattoo on inner forearm"
+                  class="w-full h-full object-cover"
+                  onerror="this.classList.add('is-broken')"
+                >
+                <span class="absolute top-2.5 right-2.5 px-gutter-sm py-gutter-xs rounded-full bg-ink-black/85 border border-outline-variant/60 text-warm-paper font-body text-label-sm">[Client Photo Placeholder]</span>
+              </div>
+              <header class="flex flex-col gap-gutter-xs">
+                <h3 class="font-handwritten text-handwritten-lg md:text-[26px] text-warm-paper">"My grandmother's last stitch"</h3>
+                <p class="font-body text-label-sm text-on-surface-variant">[Client Name Placeholder] • First tattoo • Inner forearm</p>
+              </header>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                "I was shaking walking in. We spent 20 minutes just adjusting the curve of the thread until it felt like her."
+              </p>
+            </article>
+
+            <!-- Polaroid 2 -->
+            <article class="polaroid-card surface-card rounded-sm p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-md rotate-1">
+              <div class="aspect-[4/3] lg:aspect-[16/10] w-full overflow-hidden rounded-sm bg-surface-container relative">
+                <img
+                  src="./assets/olive-collarbone.png"
+                  alt="Fine-line olive branch botanical tattoo on collarbone"
+                  class="w-full h-full object-cover"
+                  onerror="this.classList.add('is-broken')"
+                >
+                <span class="absolute top-2.5 right-2.5 px-gutter-sm py-gutter-xs rounded-full bg-ink-black/85 border border-outline-variant/60 text-warm-paper font-body text-label-sm">[Client Photo Placeholder]</span>
+              </div>
+              <header class="flex flex-col gap-gutter-xs">
+                <h3 class="font-handwritten text-handwritten-lg md:text-[26px] text-warm-paper">"Olive branch from my mom's yard"</h3>
+                <p class="font-body text-label-sm text-on-surface-variant">[Client Name Placeholder] • Collarbone • Healed 8 months</p>
+              </header>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                "I moved across the country for uni. Every time I see it in the mirror, home feels closer."
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           CHAPTER 03: MEET YOUR ARTISTS
+           ================================================================= -->
+      <section id="artists" class="w-full px-gutter-lg pl-10 md:pl-14 lg:pl-16 lg:pr-12 xl:pr-16 py-section md:py-section-lg border-b surface-divider">
+        <div class="flex flex-col gap-gutter-lg reveal">
+          <div class="flex flex-col gap-gutter-xs max-w-[64ch]">
+            <span class="font-handwritten text-handwritten-md text-on-surface-variant">Chapter 03 — The hands behind the needle</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg xl:text-[44px] xl:leading-[48px] text-warm-paper text-balance">Meet your artists</h2>
+            <p class="font-body text-body-md md:text-body-lg text-on-surface-variant text-pretty">
+              No egos, no rushing. Pick the artist whose lines feel like yours.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg lg:gap-10">
+            <!-- Artist 1 -->
+            <article class="surface-card rounded-md p-gutter-md md:p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-warm-paper/70 transition-colors">
+              <div class="grid grid-cols-3 gap-gutter-md items-center">
+                <div class="col-span-1 aspect-[3/4] rounded-sm overflow-hidden bg-surface-container-high border border-outline-variant/60">
+                  <img
+                    src="./assets/artist-1.png"
+                    alt="Portrait of studio artist"
+                    class="w-full h-full object-cover grayscale-[20%]"
+                    onerror="this.classList.add('is-broken')"
+                  >
+                </div>
+                <div class="col-span-2 flex flex-col gap-gutter-xs">
+                  <span class="font-body text-label-sm text-on-surface-variant">Fine Line • Heirloom Script</span>
+                  <h3 class="font-headline text-headline-md text-warm-paper">[Artist Name 1]</h3>
+                  <p class="font-handwritten text-handwritten-lg text-warm-paper/90">"I keep my chair quiet so first-timers can breathe."</p>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t surface-divider">
+                <span class="font-body text-label-sm text-on-surface-variant">Next slot: [Placeholder Thu 2 PM]</span>
+                <button
+                  type="button"
+                  onclick="bookWithArtist('[Artist Name 1]')"
+                  class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-gutter-xs rounded-full bg-warm-paper text-ink-black font-body text-label-lg transition-colors duration-ink-bleed hover:bg-primary hover:text-on-primary shrink-0"
+                >
+                  Book with me
+                </button>
+              </div>
+            </article>
+
+            <!-- Artist 2 -->
+            <article class="surface-card rounded-md p-gutter-md md:p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-warm-paper/70 transition-colors">
+              <div class="grid grid-cols-3 gap-gutter-md items-center">
+                <div class="col-span-1 aspect-[3/4] rounded-sm overflow-hidden bg-surface-container-high border border-outline-variant/60">
+                  <img
+                    src="./assets/artist-2.jpg"
+                    alt="Portrait of studio artist sketching stencil"
+                    class="w-full h-full object-cover grayscale-[20%]"
+                    onerror="this.classList.add('is-broken')"
+                  >
+                </div>
+                <div class="col-span-2 flex flex-col gap-gutter-xs">
+                  <span class="font-body text-label-sm text-on-surface-variant">Botanical • Micro-Blackwork</span>
+                  <h3 class="font-headline text-headline-md text-warm-paper">[Artist Name 2]</h3>
+                  <p class="font-handwritten text-handwritten-lg text-warm-paper/90">"We redraw the stencil as many times as you need."</p>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t surface-divider">
+                <span class="font-body text-label-sm text-on-surface-variant">Next slot: [Placeholder Sat 11 AM]</span>
+                <button
+                  type="button"
+                  onclick="bookWithArtist('[Artist Name 2]')"
+                  class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-gutter-xs rounded-full bg-warm-paper text-ink-black font-body text-label-lg transition-colors duration-ink-bleed hover:bg-primary hover:text-on-primary shrink-0"
+                >
+                  Book with me
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           CHAPTER 04: STUDIO GALLERY
+           ================================================================= -->
+      <section id="gallery" class="w-full px-gutter-lg pl-10 md:pl-14 lg:pl-16 lg:pr-12 xl:pr-16 py-section md:py-section-lg border-b surface-divider">
+        <div class="flex flex-col gap-gutter-lg reveal">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-handwritten text-handwritten-md text-on-surface-variant">Chapter 04 — Honest skin</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg xl:text-[44px] xl:leading-[48px] text-warm-paper">Studio Gallery</h2>
+            </div>
+
+            <!-- Fresh vs Healed Toggle -->
+            <div class="inline-flex self-start rounded-full border border-warm-paper/80 p-1 bg-ink-black/65" role="group" aria-label="Fresh or healed filter">
+              <button
+                type="button"
+                id="toggle-fresh"
+                onclick="setHealState('fresh')"
+                aria-pressed="false"
+                class="px-gutter-md py-gutter-xs rounded-full text-warm-paper font-body text-label-sm transition-colors duration-tap-feedback"
+              >
+                Fresh
+              </button>
+              <button
+                type="button"
+                id="toggle-healed"
+                onclick="setHealState('healed')"
+                aria-pressed="false"
+                class="px-gutter-md py-gutter-xs rounded-full text-warm-paper font-body text-label-sm transition-colors duration-tap-feedback"
+              >
+                Healed (6mo+)
+              </button>
+            </div>
+          </div>
+
+          <!-- Style Filter Chips -->
+          <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Filter gallery by style">
+            <button type="button" onclick="setGalleryStyle('all')" data-style="all" class="gallery-chip inline-flex items-center min-h-10 px-gutter-md rounded-full border border-acid-lime bg-acid-lime text-ink-black font-body text-label-sm font-semibold transition-colors">All</button>
+            <button type="button" onclick="setGalleryStyle('fineline')" data-style="fineline" class="gallery-chip inline-flex items-center min-h-10 px-gutter-md rounded-full border border-outline-variant bg-surface-container-low/80 text-warm-paper font-body text-label-sm transition-colors hover:border-warm-paper">Fine Line</button>
+            <button type="button" onclick="setGalleryStyle('botanical')" data-style="botanical" class="gallery-chip inline-flex items-center min-h-10 px-gutter-md rounded-full border border-outline-variant bg-surface-container-low/80 text-warm-paper font-body text-label-sm transition-colors hover:border-warm-paper">Botanical</button>
+            <button type="button" onclick="setGalleryStyle('script')" data-style="script" class="gallery-chip inline-flex items-center min-h-10 px-gutter-md rounded-full border border-outline-variant bg-surface-container-low/80 text-warm-paper font-body text-label-sm transition-colors hover:border-warm-paper">Script</button>
+          </div>
+
+          <!-- Gallery Grid -->
+          <div id="gallery-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+            <figure class="gallery-item flex flex-col gap-gutter-xs" data-item-style="fineline" data-item-state="fresh">
+              <button
+                type="button"
+                onclick="openLightbox(this)"
+                data-caption="Fresh • Fine Line — Delicate wrist geometry & micro-script."
+                class="aspect-square w-full rounded-sm overflow-hidden border border-outline-variant bg-surface-container text-left block"
+              >
+                <img
+                  src="./assets/fresh-fineline.png"
+                  alt="Fresh fine-line script and geometric tattoo"
+                  class="w-full h-full object-cover"
+                  onerror="this.classList.add('is-broken')"
+                >
+              </button>
+              <figcaption class="font-body text-label-sm text-on-surface-variant">Fresh • Fine Line</figcaption>
+            </figure>
+
+            <figure class="gallery-item flex flex-col gap-gutter-xs" data-item-style="botanical" data-item-state="healed">
+              <button
+                type="button"
+                onclick="openLightbox(this)"
+                data-caption="Healed 6mo • Botanical — Micro-blackwork foliage settled smoothly into skin."
+                class="aspect-square w-full rounded-sm overflow-hidden border border-outline-variant bg-surface-container text-left block"
+              >
+                <img
+                  src="./assets/healed-botanical.png"
+                  alt="6-month healed botanical blackwork tattoo"
+                  class="w-full h-full object-cover"
+                  onerror="this.classList.add('is-broken')"
+                >
+              </button>
+              <figcaption class="font-body text-label-sm text-on-surface-variant">Healed 6mo • Botanical</figcaption>
+            </figure>
+
+            <figure class="gallery-item flex flex-col gap-gutter-xs" data-item-style="script" data-item-state="fresh">
+              <button
+                type="button"
+                onclick="openLightbox(this)"
+                data-caption="Fresh • Script & Line — Heirloom needle-and-thread tribute on inner forearm."
+                class="aspect-square w-full rounded-sm overflow-hidden border border-outline-variant bg-surface-container text-left block"
+              >
+                <img
+                  src="./assets/heirloom-stitch.png"
+                  alt="Fresh heirloom stitch tattoo"
+                  class="w-full h-full object-cover"
+                  onerror="this.classList.add('is-broken')"
+                >
+              </button>
+              <figcaption class="font-body text-label-sm text-on-surface-variant">Fresh • Script &amp; Line</figcaption>
+            </figure>
+
+            <figure class="gallery-item flex flex-col gap-gutter-xs" data-item-style="botanical" data-item-state="healed">
+              <button
+                type="button"
+                onclick="openLightbox(this)"
+                data-caption="Healed 8mo • Botanical — Olive branch memory piece along the collarbone."
+                class="aspect-square w-full rounded-sm overflow-hidden border border-outline-variant bg-surface-container text-left block"
+              >
+                <img
+                  src="./assets/olive-collarbone.png"
+                  alt="Healed olive branch tattoo"
+                  class="w-full h-full object-cover"
+                  onerror="this.classList.add('is-broken')"
+                >
+              </button>
+              <figcaption class="font-body text-label-sm text-on-surface-variant">Healed 8mo • Botanical</figcaption>
+            </figure>
+          </div>
+
+          <p id="gallery-empty" hidden class="text-center font-body text-body-md text-on-surface-variant py-6 surface-card rounded-md">
+            No pieces match that exact filter yet — tap <strong>All</strong> to view the studio gallery.
+          </p>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           CHAPTER 05: FIRST-TIMER COMFORT GUIDE
+           ================================================================= -->
+      <section id="comfort" class="w-full px-gutter-lg pl-10 md:pl-14 lg:pl-16 lg:pr-12 xl:pr-16 py-section md:py-section-lg border-b surface-divider">
+        <div class="flex flex-col gap-gutter-xl reveal">
+          <div class="flex flex-col gap-gutter-xs max-w-[64ch]">
+            <span class="font-handwritten text-handwritten-md text-on-surface-variant">Chapter 05 — Zero surprises</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg xl:text-[44px] xl:leading-[48px] text-warm-paper text-balance">First-timer comfort guide</h2>
+            <p class="font-body text-body-md md:text-body-lg text-on-surface-variant text-pretty">
+              Everything you were too nervous to ask, answered honestly.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+            <!-- Left: Interactive Pain Guide Body Map -->
+            <div class="lg:col-span-5 surface-card rounded-md p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-md justify-between">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h3 class="font-headline text-headline-md text-warm-paper">Pain guide by placement</h3>
+                <span class="font-body text-label-sm text-on-surface-variant">Tap a zone</span>
+              </div>
+
+              <div class="grid grid-cols-5 gap-gutter-md items-center">
+                <div class="col-span-2 flex justify-center">
+                  <svg viewBox="0 0 120 220" class="w-28 h-52" aria-label="Interactive body placement pain map">
+                    <circle cx="60" cy="24" r="14" fill="none" stroke="#F2EDE4" stroke-width="1.5"></circle>
+                    <path d="M40 44 L80 44 L92 104 L82 108 L76 66 L76 128 L84 206 L66 206 L60 144 L54 206 L36 206 L44 128 L44 66 L38 108 L28 104 Z" fill="#262524" stroke="#F2EDE4" stroke-width="1.5" stroke-linejoin="round"></path>
+                    <!-- Active pulsing ring -->
+                    <circle id="pain-pulse-ring" cx="33" cy="84" r="7" fill="none" stroke="#C8FF3D" stroke-width="2" class="pain-pulse"></circle>
+                    <!-- Tappable hotspots -->
+                    <circle id="hotspot-forearm" cx="33" cy="84" r="7" fill="#C8FF3D" stroke="#0E0E0E" stroke-width="1.5" class="pain-hotspot" onclick="selectPainZone('forearm')"></circle>
+                    <circle id="hotspot-shoulder" cx="46" cy="54" r="7" fill="#F2EDE4" stroke="#0E0E0E" stroke-width="1.5" class="pain-hotspot" onclick="selectPainZone('shoulder')"></circle>
+                    <circle id="hotspot-ribs" cx="72" cy="88" r="7" fill="#D7261E" stroke="#F2EDE4" stroke-width="1.5" class="pain-hotspot" onclick="selectPainZone('ribs')"></circle>
+                    <circle id="hotspot-ankle" cx="80" cy="192" r="7" fill="#F2EDE4" stroke="#0E0E0E" stroke-width="1.5" class="pain-hotspot" onclick="selectPainZone('ankle')"></circle>
+                  </svg>
+                </div>
+
+                <div class="col-span-3 flex flex-col gap-gutter-sm">
+                  <div class="flex flex-wrap gap-gutter-xs">
+                    <button type="button" onclick="selectPainZone('forearm')" class="pain-btn px-gutter-sm py-gutter-xs rounded-full border border-acid-lime bg-acid-lime text-ink-black font-body text-label-sm font-semibold">Forearm</button>
+                    <button type="button" onclick="selectPainZone('shoulder')" class="pain-btn px-gutter-sm py-gutter-xs rounded-full border border-outline-variant bg-ink-black/60 text-warm-paper font-body text-label-sm">Shoulder</button>
+                    <button type="button" onclick="selectPainZone('ribs')" class="pain-btn px-gutter-sm py-gutter-xs rounded-full border border-outline-variant bg-ink-black/60 text-warm-paper font-body text-label-sm">Ribs</button>
+                    <button type="button" onclick="selectPainZone('ankle')" class="pain-btn px-gutter-sm py-gutter-xs rounded-full border border-outline-variant bg-ink-black/60 text-warm-paper font-body text-label-sm">Ankle</button>
+                  </div>
+                  <div class="pt-gutter-sm border-t surface-divider flex flex-col gap-gutter-xs">
+                    <span id="pain-score" class="font-headline text-headline-md text-warm-paper">3 / 10 — Mild</span>
+                    <p id="pain-note" class="font-body text-body-md text-on-surface-variant text-pretty">
+                      Outer &amp; inner forearm feel like a warm cat scratch. Best spot for first-timers.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Hygiene + 4 Calm Steps + Aftercare -->
+            <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+              <!-- Hygiene Practices -->
+              <div class="surface-card-active rounded-md p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[20px] text-acid-lime" aria-hidden="true">verified_user</span>
+                  <h3 class="font-headline text-headline-md text-warm-paper">Hygiene, out in the open</h3>
+                </div>
+                <ul class="flex flex-col gap-gutter-xs font-body text-body-md text-on-surface-variant">
+                  <li class="flex items-start gap-gutter-sm">
+                    <span class="material-symbols-outlined text-[16px] text-acid-lime mt-1 shrink-0" aria-hidden="true">check</span>
+                    <span>Single-use sealed needles opened in front of you.</span>
+                  </li>
+                  <li class="flex items-start gap-gutter-sm">
+                    <span class="material-symbols-outlined text-[16px] text-acid-lime mt-1 shrink-0" aria-hidden="true">check</span>
+                    <span>Hospital-grade autoclave sterilization &amp; vegan, EU-certified inks.</span>
+                  </li>
+                  <li class="flex items-start gap-gutter-sm">
+                    <span class="material-symbols-outlined text-[16px] text-acid-lime mt-1 shrink-0" aria-hidden="true">check</span>
+                    <span>Private, calm booths—bring one friend for moral support.</span>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Process in 4 Steps -->
+              <div class="flex flex-col gap-gutter-sm">
+                <h3 class="font-headline text-headline-md text-warm-paper">Your session in 4 calm steps</h3>
+                <div class="grid grid-cols-2 gap-gutter-sm md:gap-gutter-md">
+                  <div class="surface-card rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+                    <span class="font-handwritten text-handwritten-md text-on-surface-variant">Step 1</span>
+                    <span class="font-body text-label-lg text-warm-paper">Tea &amp; stencil</span>
+                    <p class="font-body text-body-md text-on-surface-variant">We size and refine your stencil together.</p>
+                  </div>
+                  <div class="surface-card rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+                    <span class="font-handwritten text-handwritten-md text-on-surface-variant">Step 2</span>
+                    <span class="font-body text-label-lg text-warm-paper">Mirror check</span>
+                    <p class="font-body text-body-md text-on-surface-variant">Test placement until it sits just right.</p>
+                  </div>
+                  <div class="surface-card rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+                    <span class="font-handwritten text-handwritten-md text-on-surface-variant">Step 3</span>
+                    <span class="font-body text-label-lg text-warm-paper">Steady ink</span>
+                    <p class="font-body text-body-md text-on-surface-variant">Breaks whenever you want. No rush.</p>
+                  </div>
+                  <div class="surface-card rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+                    <span class="font-handwritten text-handwritten-md text-on-surface-variant">Step 4</span>
+                    <span class="font-body text-label-lg text-warm-paper">Aftercare wrap</span>
+                    <p class="font-body text-body-md text-on-surface-variant">Second-skin wrap + simple care card.</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Aftercare Accordion -->
+              <details class="surface-card rounded-md p-gutter-md">
+                <summary class="font-body text-label-lg text-warm-paper cursor-pointer flex items-center justify-between list-none">
+                  <span>Aftercare: the 2-week basics</span>
+                  <span class="material-symbols-outlined text-[20px] accordion-chevron" aria-hidden="true">expand_more</span>
+                </summary>
+                <p class="font-body text-body-md text-on-surface-variant pt-gutter-sm text-pretty">
+                  Keep your breathable wrap on for 3–4 days, wash gently with fragrance-free soap, apply a thin layer of balm twice daily, and skip pools or direct sun for 14 days.
+                </p>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           CHAPTER 06: PRICE GUIDANCE
+           ================================================================= -->
+      <section id="pricing" class="w-full px-gutter-lg pl-10 md:pl-14 lg:pl-16 lg:pr-12 xl:pr-16 py-section md:py-section-lg border-b surface-divider">
+        <div class="flex flex-col gap-gutter-lg reveal">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs max-w-[60ch]">
+              <span class="font-handwritten text-handwritten-md text-on-surface-variant">Chapter 06 — Transparent numbers</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg xl:text-[44px] xl:leading-[48px] text-warm-paper">Price guidance</h2>
+              <p class="font-body text-body-md md:text-body-lg text-on-surface-variant text-pretty">
+                No hidden shop minimums. Final quote confirmed during your free consultation.
+              </p>
+            </div>
+            <span class="font-body text-label-sm text-on-surface-variant">Open 11:00 AM – 9:00 PM • Please book your appointment before coming.</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md lg:gap-gutter-xl">
+            <div class="surface-card rounded-md p-gutter-lg xl:p-8 flex items-baseline justify-between gap-gutter-md">
+              <div class="flex flex-col gap-1">
+                <span class="font-headline text-headline-md md:text-[28px] text-warm-paper">Regular Tattoo</span>
+                <span class="font-body text-body-md text-on-surface-variant">Per inch • Black &amp; grey, fine line, script</span>
+              </div>
+              <span class="font-body text-title-md md:text-[22px] text-warm-paper tabular-nums shrink-0">₹600 / ₹700 / ₹800</span>
+            </div>
+            <div class="surface-card rounded-md p-gutter-lg xl:p-8 flex items-baseline justify-between gap-gutter-md">
+              <div class="flex flex-col gap-1">
+                <span class="font-headline text-headline-md md:text-[28px] text-warm-paper">Color Tattoo</span>
+                <span class="font-body text-body-md text-on-surface-variant">Per inch • Custom color work &amp; shading</span>
+              </div>
+              <span class="font-body text-title-md md:text-[22px] text-warm-paper tabular-nums shrink-0">₹900 / ₹1,000</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           CHAPTER 07: 4-STEP CONSULTATION & STUDIO FOOTER
+           ================================================================= -->
+      <section id="booking" class="w-full px-gutter-lg pl-10 md:pl-14 lg:pl-16 lg:pr-12 xl:pr-16 py-section md:py-section-lg">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-12 xl:gap-16 items-start reveal">
+
+          <!-- Left / Main: 4-Step Booking Form -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-handwritten text-handwritten-md text-on-surface-variant">Chapter 07 — Consultation</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-warm-paper text-balance">Your story starts here</h2>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                4 short steps to book a calm consultation. No deposit needed just to talk.
+              </p>
+            </div>
+
+            <!-- 4-step Progress Line -->
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between font-body text-label-sm text-on-surface-variant">
+                <span id="booking-step-label">Step 1 of 4 — Idea or feeling</span>
+                <span id="booking-step-pct" class="tabular-nums text-warm-paper">25%</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-surface-container-high/80 overflow-hidden">
+                <div id="booking-progress-bar" class="h-full bg-primary transition-transform duration-reveal origin-left" style="width: 100%; transform: scaleX(0.25);"></div>
+              </div>
+            </div>
+
+            <!-- Booking Form Card -->
+            <form id="booking-form" class="surface-card-active rounded-md p-gutter-lg flex flex-col gap-gutter-lg" onsubmit="handleBookingSubmit(event)">
+
+              <!-- Step 1: Idea or feeling -->
+              <div id="step-1" class="booking-step flex flex-col gap-gutter-md">
+                <label class="font-headline text-headline-md text-warm-paper">What is the piece about?</label>
+                <div class="flex flex-wrap gap-gutter-xs">
+                  <button type="button" onclick="pickIdea(this, 'Someone I lost')" class="idea-chip min-h-10 px-gutter-md rounded-full border border-warm-paper bg-warm-paper text-ink-black font-body text-label-sm">Someone I lost</button>
+                  <button type="button" onclick="pickIdea(this, 'A new chapter')" class="idea-chip min-h-10 px-gutter-md rounded-full border border-outline-variant bg-ink-black/60 text-warm-paper font-body text-label-sm">A new chapter</button>
+                  <button type="button" onclick="pickIdea(this, 'My roots')" class="idea-chip min-h-10 px-gutter-md rounded-full border border-outline-variant bg-ink-black/60 text-warm-paper font-body text-label-sm">My roots</button>
+                  <button type="button" onclick="pickIdea(this, 'Just art')" class="idea-chip min-h-10 px-gutter-md rounded-full border border-outline-variant bg-ink-black/60 text-warm-paper font-body text-label-sm">Just art</button>
+                </div>
+                <textarea id="booking-note" rows="3" placeholder="Tell us the story in a sentence or two (optional)..." class="w-full rounded-sm border border-outline-variant bg-ink-black/70 text-warm-paper placeholder:text-on-surface-variant/60 font-body text-body-md p-gutter-sm focus:border-warm-paper focus:ring-0"></textarea>
+              </div>
+
+              <!-- Step 2: Placement and size -->
+              <div id="step-2" class="booking-step flex flex-col gap-gutter-md" hidden>
+                <label class="font-headline text-headline-md text-warm-paper">Placement &amp; approximate size</label>
+                <select id="booking-placement" class="w-full min-h-[44px] rounded-sm border border-outline-variant bg-ink-black/80 text-warm-paper font-body text-body-md px-gutter-sm focus:border-warm-paper focus:ring-0">
+                  <option>Inner forearm (gentle)</option>
+                  <option>Shoulder / collarbone</option>
+                  <option>Ankle / calf</option>
+                  <option>Ribs / torso</option>
+                  <option>Not sure — help me decide</option>
+                </select>
+                <div class="grid grid-cols-2 gap-gutter-sm">
+                  <button type="button" onclick="pickSize(this, 'Tiny (up to 4cm)')" class="size-btn min-h-[44px] rounded-sm border border-warm-paper bg-warm-paper text-ink-black font-body text-label-sm">Tiny (up to 4cm)</button>
+                  <button type="button" onclick="pickSize(this, 'Small (5–10cm)')" class="size-btn min-h-[44px] rounded-sm border border-outline-variant bg-ink-black/60 text-warm-paper font-body text-label-sm">Small (5–10cm)</button>
+                  <button type="button" onclick="pickSize(this, 'Medium (11–18cm)')" class="size-btn min-h-[44px] rounded-sm border border-outline-variant bg-ink-black/60 text-warm-paper font-body text-label-sm">Medium (11–18cm)</button>
+                  <button type="button" onclick="pickSize(this, 'Custom / Large')" class="size-btn min-h-[44px] rounded-sm border border-outline-variant bg-ink-black/60 text-warm-paper font-body text-label-sm">Custom / Large</button>
+                </div>
+              </div>
+
+              <!-- Step 3: Reference upload -->
+              <div id="step-3" class="booking-step flex flex-col gap-gutter-md" hidden>
+                <label class="font-headline text-headline-md text-warm-paper">Any sketches, handwriting, or inspo?</label>
+                <label class="flex flex-col items-center justify-center gap-gutter-xs border border-dashed border-warm-paper/70 rounded-md p-gutter-lg bg-ink-black/55 cursor-pointer hover:bg-surface-container transition-colors">
+                  <span class="material-symbols-outlined text-[24px] text-warm-paper" aria-hidden="true">upload_file</span>
+                  <span class="font-body text-label-lg text-warm-paper">Tap to attach reference photos</span>
+                  <span class="font-body text-label-sm text-on-surface-variant">Optional — we can sketch from scratch too</span>
+                  <input type="file" multiple class="sr-only" onchange="handleRefUpload(this)">
+                </label>
+                <div id="ref-chip-list" class="flex flex-wrap gap-gutter-xs">
+                  <span class="inline-flex items-center gap-gutter-xs min-h-[36px] pl-gutter-md pr-gutter-sm py-gutter-xs rounded-full bg-surface-container border border-outline-variant text-warm-paper font-body text-label-sm">
+                    <span>example-handwriting.jpg</span>
+                    <button type="button" onclick="this.parentElement.remove()" aria-label="Remove reference" class="inline-flex items-center justify-center w-6 h-6 rounded-full hover:bg-warm-paper hover:text-ink-black">
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+                    </button>
+                  </span>
+                </div>
+              </div>
+
+              <!-- Step 4: Artist and time slot -->
+              <div id="step-4" class="booking-step flex flex-col gap-gutter-md" hidden>
+                <label class="font-headline text-headline-md text-warm-paper">Choose an artist &amp; time</label>
+                <select id="booking-artist" class="w-full min-h-[44px] rounded-sm border border-outline-variant bg-ink-black/80 text-warm-paper font-body text-body-md px-gutter-sm focus:border-warm-paper focus:ring-0">
+                  <option value="Any available artist">Match me with the best artist</option>
+                  <option value="[Artist Name 1]">[Artist Name 1] — Fine Line &amp; Script</option>
+                  <option value="[Artist Name 2]">[Artist Name 2] — Botanical &amp; Blackwork</option>
+                </select>
+                <div class="grid grid-cols-2 gap-gutter-sm">
+                  <button type="button" onclick="pickSlot(this, 'Today • 2:00 PM')" class="slot-btn min-h-[44px] rounded-sm border border-warm-paper bg-warm-paper text-ink-black font-body text-label-sm">Today • 2:00 PM</button>
+                  <button type="button" onclick="pickSlot(this, 'Sat • 11:30 AM')" class="slot-btn min-h-[44px] rounded-sm border border-outline-variant bg-ink-black/60 text-warm-paper font-body text-label-sm">Sat • 11:30 AM</button>
+                </div>
+                <input id="booking-contact" type="text" required placeholder="Your first name &amp; phone number" class="w-full min-h-[44px] rounded-sm border border-outline-variant bg-ink-black/70 text-warm-paper placeholder:text-on-surface-variant/60 font-body text-body-md px-gutter-sm focus:border-warm-paper focus:ring-0">
+              </div>
+
+              <!-- Step Navigation -->
+              <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+                <button type="button" id="prev-step-btn" onclick="changeBookingStep(-1)" hidden class="min-h-[44px] px-gutter-md rounded-full border border-outline-variant text-warm-paper font-body text-label-lg hover:border-warm-paper transition-colors">Back</button>
+                <button type="button" id="next-step-btn" onclick="changeBookingStep(1)" class="ml-auto inline-flex items-center justify-center min-h-[48px] px-gutter-xl rounded-full bg-primary text-on-primary font-body text-label-lg hover:bg-warm-paper hover:text-ink-black transition-colors duration-ink-bleed">
+                  Next step
+                </button>
+                <button type="submit" id="submit-booking-btn" hidden class="ml-auto inline-flex items-center justify-center min-h-[48px] px-gutter-xl rounded-full bg-primary text-on-primary font-body text-label-lg hover:bg-warm-paper hover:text-ink-black transition-colors duration-ink-bleed">
+                  Request Consultation
+                </button>
+              </div>
+            </form>
+
+            <!-- Confirmation State -->
+            <div id="booking-confirmed" hidden class="surface-card-active rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[24px] text-acid-lime" aria-hidden="true">check_circle</span>
+                <span class="font-handwritten text-handwritten-lg text-warm-paper text-[28px]">We've saved your spot.</span>
+              </div>
+              <p id="booking-summary-text" class="font-body text-body-md text-on-surface-variant text-pretty">
+                Your artist will text or WhatsApp you within 24 hours to confirm your consultation.
+              </p>
+              <div class="flex flex-wrap gap-gutter-sm">
+                <a id="booking-whatsapp-link" href="https://wa.me/917676842436" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-lg rounded-full bg-warm-paper text-ink-black font-body text-label-lg hover:bg-acid-lime transition-colors">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat_bubble</span>
+                  <span>Send summary on WhatsApp</span>
+                </a>
+                <button type="button" onclick="resetBookingForm()" class="min-h-[44px] px-gutter-lg rounded-full border border-outline-variant text-warm-paper font-body text-label-sm hover:border-warm-paper transition-colors">
+                  Start another note
+                </button>
+              </div>
+            </div>
+
+            <!-- Softer Option -->
+            <a href="#artists" class="inline-flex items-center justify-center w-full min-h-[44px] px-gutter-lg rounded-full border border-warm-paper/80 text-warm-paper font-body text-label-lg hover:bg-warm-paper hover:text-ink-black transition-colors duration-ink-bleed">
+              Not sure yet? Talk to an artist
+            </a>
+          </div>
+
+          <!-- Right Sidebar: Proof, Age ID Policy & Studio Contact Details -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-lg lg:pt-20">
+            <!-- Reviews & Hygiene Proof -->
+            <div class="surface-card-solid rounded-md p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm flex-wrap">
+                <span class="inline-flex items-center gap-gutter-xs font-body text-label-sm text-warm-paper">
+                  <span class="material-symbols-outlined text-[16px] text-acid-lime" aria-hidden="true">star</span>
+                  4.9/5 from [120+ Placeholder Reviews]
+                </span>
+                <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-ink-black/80 border border-outline-variant/60 text-warm-paper font-body text-label-sm">
+                  <span class="material-symbols-outlined text-[14px] text-acid-lime" aria-hidden="true">verified_user</span>
+                  Sterile Studio
+                </span>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant italic text-pretty">
+                "[Placeholder Review] My first tattoo and I felt completely safe and heard from minute one."
+              </p>
+            </div>
+
+            <!-- Studio Info Card -->
+            <div class="surface-card rounded-md p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-md">
+              <p class="font-body text-label-lg text-warm-paper">
+                Age 18+ only — valid government photo ID required at your appointment.
+              </p>
+              <div class="flex flex-col gap-gutter-xs font-body text-body-md text-on-surface-variant border-t surface-divider pt-gutter-md">
+                <p class="text-warm-paper font-medium">Lines Of Legacy Tattoo Studio</p>
+                <p>No. 12 'Ashakiran', 1st Floor, 4th Main, 1st Stage, KHB Colony, Basaveshwaranagar, Bangalore – 560079</p>
+                <p>Landmark: Behind BSNL Telephone Exchange</p>
+                <p>Timings: 11:00 AM – 9:00 PM • Please book your appointment before coming.</p>
+              </div>
+              <div class="flex flex-wrap gap-gutter-sm pt-gutter-xs">
+                <a href="tel:+917676842436" class="inline-flex items-center gap-gutter-xs min-h-10 px-gutter-md rounded-full border border-outline-variant bg-ink-black/60 text-warm-paper font-body text-label-sm hover:border-warm-paper transition-colors">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">call</span>
+                  <span>7676842436</span>
+                </a>
+                <a href="https://maps.app.goo.gl/58zRhvLMfN9PmAwa9?g_st=ic" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs min-h-10 px-gutter-md rounded-full border border-outline-variant bg-ink-black/60 text-warm-paper font-body text-label-sm hover:border-warm-paper transition-colors">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">location_on</span>
+                  <span>Google Maps</span>
+                </a>
+                <a href="https://www.instagram.com/lines_of_legacy_?igsh=cnNoZ3VncmloMXN3" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs min-h-10 px-gutter-md rounded-full border border-outline-variant bg-ink-black/60 text-warm-paper font-body text-label-sm hover:border-warm-paper transition-colors">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">photo_camera</span>
+                  <span>@lines_of_legacy_</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- Editorial Footer with Linesoflegacylogo.svg -->
+    <footer class="w-full px-gutter-lg pl-10 md:pl-14 lg:pl-16 lg:pr-12 xl:pr-16 pt-gutter-lg pb-8 border-t surface-divider flex flex-col sm:flex-row items-center justify-between gap-gutter-md text-on-surface-variant text-label-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <picture class="contents">
+          <source media="(min-width: 768px)" srcset="./Linesoflegacylogo.svg">
+          <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Lines of Legacy crest" class="brand-logo-svg hidden md:block w-8 h-6 object-contain">
+        </picture>
+        <span class="font-headline text-[18px] text-warm-paper">Lines of Legacy</span>
+        <span class="font-handwritten text-[18px] text-on-surface-variant hidden sm:inline">where art becomes legacy</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <button type="button" onclick="replayBackdrop()" class="hover:text-warm-paper transition-colors inline-flex items-center gap-1">
+          <span class="material-symbols-outlined text-[15px]" aria-hidden="true">replay</span>
+          <span>Replay backdrop</span>
+        </button>
+        <a href="https://wa.me/917676842436" target="_blank" rel="noopener noreferrer" class="hover:text-warm-paper transition-colors">WhatsApp</a>
+      </div>
+    </footer>
+
+    <!-- Sticky Mobile Bottom Bar: Book + WhatsApp -->
+    <div class="md:hidden fixed bottom-0 inset-x-0 z-50 surface-header border-t border-outline-variant/40 border-b-0 px-gutter-lg py-gutter-sm flex items-center gap-gutter-sm">
+      <a href="#booking" class="flex-1 inline-flex items-center justify-center min-h-[44px] px-gutter-lg rounded-full bg-primary text-on-primary font-body text-label-lg hover:bg-warm-paper hover:text-ink-black transition-colors duration-ink-bleed">
+        Book
+      </a>
+      <a href="https://wa.me/917676842436" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" class="inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-lg rounded-full bg-warm-paper text-ink-black font-body text-label-lg border border-warm-paper">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat_bubble</span>
+        <span>WhatsApp</span>
+      </a>
+    </div>
+
+  </div>
+
+  <!-- Gallery Lightbox Modal -->
+  <div id="lightbox" hidden class="fixed inset-0 z-[70] bg-ink-black/92 backdrop-blur-md flex items-center justify-center p-gutter-lg" onclick="if(event.target===this) closeLightbox()">
+    <div class="relative max-w-[680px] w-full surface-card-active rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+      <button type="button" onclick="closeLightbox()" aria-label="Close image preview" class="absolute -top-4 -right-4 w-10 h-10 rounded-full bg-warm-paper text-ink-black inline-flex items-center justify-center hover:bg-primary hover:text-on-primary transition-colors">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+      <div class="aspect-[4/3] w-full rounded-sm overflow-hidden bg-surface-container">
+        <img id="lightbox-img" src="" alt="" class="w-full h-full object-contain bg-ink-black">
+      </div>
+      <p id="lightbox-caption" class="font-body text-body-md text-on-surface-variant text-center"></p>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,443 @@
+/* ============================================================================
+   Lines of Legacy — Design System & Editorial Styles
+   Built directly from lines_of_legacy_design_system.md
+   ============================================================================ */
+
+:root {
+  --ink-black: #0E0E0E;
+  --warm-paper: #F2EDE4;
+  --blood-red: #D7261E;
+  --acid-lime: #C8FF3D;
+
+  --surface-low: rgba(28, 27, 27, 0.78);
+  --surface-mid: rgba(38, 37, 36, 0.76);
+  --surface-high: rgba(49, 48, 48, 0.80);
+  --surface-glass: rgba(14, 14, 14, 0.62);
+
+  --on-surface: #F2EDE4;
+  --on-surface-muted: #C9C6C5;
+  --outline: #929090;
+  --outline-variant: rgba(146, 144, 144, 0.34);
+
+  /* Live animated SVG backdrop opacity (user-adjustable) */
+  --backdrop-opacity: 0.30;
+
+  /* Typography */
+  --font-headline: "Crimson Pro", Georgia, serif;
+  --font-body: "Recursive", system-ui, -apple-system, sans-serif;
+  --font-hand: "Caveat", cursive;
+
+  /* Motion */
+  --ease-ink: cubic-bezier(0.2, 0, 0, 1);
+  --dur-ink: 220ms;
+  --dur-reveal: 480ms;
+  --dur-tap: 120ms;
+}
+
+/* Base Reset / Canvas */
+html {
+  background-color: var(--ink-black);
+  color: var(--on-surface);
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: transparent;
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  overflow-x: clip;
+  min-height: 100vh;
+  position: relative;
+  isolation: isolate;
+}
+
+/* ============================================================================
+   ANIMATED SVG BACKDROP (lines-of-legacy-backdrop.svg)
+   Preserves the SVG's own native @keyframes animations while blending cleanly
+   into Ink Black with adjustable opacity.
+   ============================================================================ */
+.svg-backdrop-layer {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(91, 103, 120, 0.16) 0%, rgba(14, 14, 14, 0) 68%),
+    var(--ink-black);
+}
+
+.svg-backdrop-frame {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: var(--backdrop-opacity);
+  mix-blend-mode: screen;
+  transition: opacity 700ms var(--ease-ink), filter 400ms var(--ease-ink);
+  pointer-events: none;
+  will-change: opacity;
+}
+
+/* Smooth cross-fade dip when the backdrop replays its intro draw sequence */
+.svg-backdrop-frame.is-replaying {
+  opacity: 0;
+}
+
+.svg-backdrop-object {
+  width: 100%;
+  height: 100%;
+  min-width: 100vw;
+  min-height: 100vh;
+  border: 0;
+  display: block;
+  pointer-events: none;
+  /* Scale edge-to-edge smoothly across ultrawide and standard desktop displays */
+  object-fit: cover;
+  transform: scale(1.12);
+}
+
+/* On widescreen desktop, gently expand so diagonal rays fill left and right margins */
+@media (min-width: 1280px) {
+  .svg-backdrop-object {
+    transform: scale(1.18);
+  }
+}
+
+/* On mobile, position the animated crest & full wordmark unclipped inside the hero window */
+@media (max-width: 767px) {
+  .svg-backdrop-frame {
+    align-items: flex-start;
+    padding-top: 96px;
+  }
+  .svg-backdrop-object {
+    width: 108%;
+    max-width: none;
+    height: auto;
+    min-width: 0;
+    min-height: 0;
+    transform: none;
+  }
+}
+
+/* Soft dark vignette + paper/film grain sitting just above the SVG backdrop */
+.svg-backdrop-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 35%, transparent 25%, rgba(14, 14, 14, 0.58) 85%, rgba(14, 14, 14, 0.88) 100%),
+    linear-gradient(180deg, rgba(14, 14, 14, 0.45) 0%, rgba(14, 14, 14, 0.12) 40%, rgba(14, 14, 14, 0.58) 100%);
+}
+
+/* Fine dark-room film grain */
+.film-grain {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.55;
+  background-image: radial-gradient(rgba(242, 237, 228, 0.05) 0.9px, transparent 0);
+  background-size: 3px 3px;
+}
+
+/* Main Foreground Page Shell (no z-index so logo screen-blend composites cleanly against backdrop) */
+#page-root {
+  position: relative;
+  background-color: transparent;
+}
+
+/* ============================================================================
+   BRAND LOGO (Linesoflegacylogo.svg)
+   Screen blend removes the SVG's solid #000 background cleanly on dark canvas.
+   No CSS filter here so the image is never isolated from the dark backdrop.
+   ============================================================================ */
+.brand-logo-svg {
+  mix-blend-mode: screen;
+  user-select: none;
+}
+
+.hero-crest-lockup {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.25rem;
+}
+
+.hero-crest-wordmark {
+  font-family: var(--font-headline);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+  color: var(--warm-paper);
+  line-height: 1.2;
+}
+
+.hero-crest-tagline {
+  font-family: var(--font-hand);
+  font-size: clamp(1.15rem, 1.8vw, 1.38rem);
+  color: rgba(242, 237, 228, 0.78);
+  letter-spacing: 0.02em;
+  margin-top: -0.1rem;
+}
+
+/* ============================================================================
+   SIGNATURE SCROLL-DRAWN BLOOD-RED INK LINE
+   Anchored cleanly to the left edge of the viewport across all screen sizes.
+   ============================================================================ */
+.ink-track {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 12px;
+  z-index: 30;
+  width: 12px;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+@media (min-width: 1024px) {
+  .ink-track {
+    left: 20px;
+  }
+}
+
+.ink-track-rail {
+  position: relative;
+  width: 1.5px;
+  height: 100%;
+  background: rgba(146, 144, 144, 0.28);
+}
+
+#ink-timeline-line {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, var(--blood-red) 0%, #ff473e 100%);
+  transform-origin: top center;
+  transform: scaleY(0.06);
+  box-shadow: 0 0 8px rgba(215, 38, 30, 0.55);
+  transition: transform 90ms linear;
+}
+
+#ink-timeline-nib {
+  position: absolute;
+  left: 50%;
+  top: 6%;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: var(--blood-red);
+  border: 1.5px solid var(--warm-paper);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 10px rgba(215, 38, 30, 0.85);
+  transition: top 90ms linear;
+}
+
+/* ============================================================================
+   TRANSLUCENT EDITORIAL SURFACES
+   Allow the animated backdrop to stay visible while maintaining crisp contrast.
+   ============================================================================ */
+.surface-header {
+  background: rgba(14, 14, 14, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(146, 144, 144, 0.22);
+}
+
+.surface-card {
+  background: var(--surface-low);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  border: 1px solid var(--outline-variant);
+}
+
+.surface-card-active {
+  background: rgba(14, 14, 14, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--warm-paper);
+}
+
+.surface-card-solid {
+  background: rgba(38, 37, 36, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--outline-variant);
+}
+
+.surface-divider {
+  border-color: rgba(146, 144, 144, 0.26);
+}
+
+/* Chapter 01 cards stack neatly when laid out in a 5-column widescreen row */
+@media (min-width: 1280px) {
+  .carrying-card {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    min-height: 168px;
+  }
+  .carrying-card .material-symbols-outlined {
+    align-self: flex-end;
+  }
+}
+
+/* Polaroid hover straightening */
+.polaroid-card {
+  transition: transform 320ms var(--ease-ink), border-color 220ms var(--ease-ink), background-color 220ms var(--ease-ink);
+}
+
+.polaroid-card:hover {
+  transform: rotate(0deg) translateY(-3px);
+  border-color: rgba(242, 237, 228, 0.65);
+}
+
+/* Gallery cards */
+.gallery-item button {
+  transition: transform 260ms var(--ease-ink), border-color 220ms var(--ease-ink);
+}
+
+.gallery-item button:hover {
+  transform: translateY(-2px);
+  border-color: var(--warm-paper);
+}
+
+.gallery-item img {
+  transition: transform 420ms var(--ease-ink);
+}
+
+.gallery-item button:hover img {
+  transform: scale(1.04);
+}
+
+/* Interactive Pain Map hotspots */
+.pain-hotspot {
+  cursor: pointer;
+  transition: transform 180ms var(--ease-ink), fill 180ms var(--ease-ink), stroke 180ms var(--ease-ink);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.pain-hotspot:hover {
+  transform: scale(1.22);
+}
+
+.pain-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hotspot-pulse 2.2s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes hotspot-pulse {
+  0% { transform: scale(1); opacity: 0.75; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+/* Subtle scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity var(--dur-reveal) var(--ease-ink), transform var(--dur-reveal) var(--ease-ink);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Live studio dot */
+.live-dot {
+  animation: live-breathe 2.6s ease-in-out infinite;
+}
+
+@keyframes live-breathe {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.85); }
+}
+
+/* Aftercare details chevron rotation */
+details[open] .accordion-chevron {
+  transform: rotate(180deg);
+}
+
+.accordion-chevron {
+  transition: transform 220ms var(--ease-ink);
+}
+
+/* Material Symbols helper */
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Graceful image fallback styling */
+img.is-broken {
+  opacity: 0.15;
+}
+
+/* Reduced motion override (manual toggle or OS preference) */
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+.reduce-motion .svg-backdrop-frame {
+  opacity: 0.10;
+}
+
+.reduce-motion .reveal {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .pain-pulse,
+  .live-dot {
+    animation: none !important;
+  }
+}
+
+/* Focus visibility for keyboard users */
+:focus-visible {
+  outline: 2px solid var(--acid-lime);
+  outline-offset: 2px;
+}
+
+/* Custom thin dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0E0E0E;
+}
+::-webkit-scrollbar-thumb {
+  background: #313030;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #494740;
+}
